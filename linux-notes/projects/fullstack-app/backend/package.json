@@ -4,8 +4,8 @@
   "description": "Express + PostgreSQL backend for task manager",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "npx nodemon server.js",
+    "start": "node init && node server.js",
+    "dev": "node init && npx nodemon server.js",
     "migrate": "node migrate.js"
   },
   "dependencies": {

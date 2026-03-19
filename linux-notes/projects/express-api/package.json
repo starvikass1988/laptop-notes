@@ -4,8 +4,8 @@
   "description": "Simple Express REST API for deployment practice",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "npx nodemon server.js"
+    "start": "node init && node server.js",
+    "dev": "node init && npx nodemon server.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
