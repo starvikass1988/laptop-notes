@@ -1,0 +1,36 @@
+# =============================================================================
+# Example variable values — copy to terraform.tfvars and customize
+# =============================================================================
+# cp terraform.tfvars.example terraform.tfvars
+#
+# IMPORTANT: For the database password, use an environment variable instead:
+#   export TF_VAR_db_password="your-secure-password-here"
+# This avoids storing secrets in files.
+# =============================================================================
+
+aws_region  = "us-east-1"
+environment = "dev"
+
+# --- Networking ---
+vpc_cidr = "10.0.0.0/16"
+
+# --- Compute ---
+instance_type        = "t3.micro"
+app_port             = 8080
+health_check_path    = "/health"
+asg_desired_capacity = 2
+asg_min_size         = 1
+asg_max_size         = 4
+cpu_target_value     = 70.0
+ebs_volume_size      = 20
+
+# --- Database ---
+db_name                  = "appdb"
+db_username              = "app_admin"
+# db_password            = "NEVER_PUT_REAL_PASSWORDS_HERE"  # Use TF_VAR_db_password env var
+db_instance_class        = "db.t3.micro"
+db_engine_version        = "15.4"
+db_allocated_storage     = 20
+db_max_allocated_storage = 100
+db_multi_az              = false    # Set to true for production
+db_backup_retention_days = 7
